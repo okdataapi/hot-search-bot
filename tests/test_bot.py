@@ -147,7 +147,7 @@ class BotTest(unittest.TestCase):
         code, _, log = self.run_bot(WEBHOOK_URL=self.hooks.url("feishu"))
         self.assertEqual(code, 1)
         self.assertIn("insufficient_balance", log)
-        self.assertIn("不扣费", log)
+        self.assertIn("未计费", log)
         self.assertEqual(self.hooks.posts, [])
 
     def test_retries_reuse_the_idempotency_key(self) -> None:

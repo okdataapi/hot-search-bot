@@ -370,7 +370,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     try:
         body = fetch_trends(platforms, MAX_LIMIT if keywords else top_n, key)
     except ApiError as err:
-        charged = "不扣费" if err.charged is False else "是否扣费未知"
+        charged = "未计费" if err.charged is False else "是否计费未知"
         print(f"热榜没取到：{err}（{charged}）", file=sys.stderr)
         return 1
     cost = (body.get("meta") or {}).get("billing", {}).get("amount", "?")
