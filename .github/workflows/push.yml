@@ -1,0 +1,35 @@
+name: push
+
+on:
+  schedule:
+    - cron: "3 1 * * *"    # 09:03 Beijing time
+    - cron: "3 10 * * *"   # 18:03 Beijing time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: push
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Push the boards
+        env:
+          OKDATA_API_KEY: ${{ secrets.OKDATA_API_KEY }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+          PLATFORMS: ${{ vars.PLATFORMS }}
+          KEYWORDS: ${{ vars.KEYWORDS }}
+          TOP_N: ${{ vars.TOP_N }}
+        run: |
+          if [ -z "$OKDATA_API_KEY" ] || [ -z "$WEBHOOK_URL" ]; then
+            echo "::notice::Add the OKDATA_API_KEY and WEBHOOK_URL repository secrets to start pushing."
+            exit 0
+          fi
+          python bot.py
