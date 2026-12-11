@@ -84,7 +84,7 @@ PLATFORMS=weibo,baidu KEYWORDS=新能源,电池 TOP_N=5 python3 bot.py
 
 ## 花多少钱
 
-接口是 [`all.trends.list`](https://okdata.online/zh/apis/all/trends/list/?src=gh-hot-search-bot)，每次 $0.03，
+接口是 [`all.trends.list`](https://okdata.online/zh/apis/all/trends/list/?src=gh-hot-search-bot)，每次 $0.035，
 不管选几个平台、每个平台取多少条，一次就把所有平台取回来。
 
 | 推送频率 | 每月约 |
